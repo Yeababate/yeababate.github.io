@@ -12,6 +12,6 @@
     </div>
   </main>
   {{ partial "footer.html" . }}
-  <script src="{{ "js/main.js" | relURL }}" defer></script>
+  <script src="{{ "js/main.js" | relURL }}?v={{ readFile "themes/macchiato/static/js/main.js" | sha256 }}" defer></script>
 </body>
 </html>

@@ -2,14 +2,14 @@
   "title": "ART Interface",
   "description": "A browser-based tool for encoding and decoding text art. A Go server renders the interface, processes form input, and returns the result with clear validation feedback.",
   "summary": "A browser-based tool for encoding and decoding text art. A Go server renders the interface, processes form input, and returns the result with clear validation feedback.",
-  "weight": 4,
+  "weight": 6,
   "technologies": [
     "Go",
     "html/template",
     "Tailwind CSS"
   ],
   "source": "https://github.com/Yeababate/interface",
-  "category": "04 / CREATIVE TOOLS",
+  "category": "06 / CREATIVE TOOLS",
   "tags": [
     "Go",
     "Tailwind CSS"

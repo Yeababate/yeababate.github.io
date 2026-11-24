@@ -14,11 +14,14 @@
   "tags": [
     "Go",
     "SQLite"
-  ]
+  ],
+  "preview": "images/projects/literary-lions.png",
+  "preview_alt": "Literary Lions forum showing book categories and community discussions.",
+  "preview_width": 3840,
+  "preview_height": 2022
 }
 
 A book discussion forum built with Go and SQLite. Readers can publish posts, reply to discussions, react to content, and find conversations through full-text search.
-
 
 ## My contribution
 

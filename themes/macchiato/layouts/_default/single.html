@@ -18,6 +18,14 @@
   {{ $hasToc := and $isPost (in .Content "<h2") (not .Params.hideToc) }}
   <div class="post-layout{{ if $hasToc }} post-layout--with-toc{{ end }}">
     <div class="content">
+      {{ with .Params.preview }}
+      <figure class="project-screenshot">
+        <button type="button" class="screenshot-zoom" aria-label="Enlarge screenshot of {{ $.Title }}">
+          <img src="{{ . | relURL }}" alt="{{ $.Params.preview_alt }}" width="{{ $.Params.preview_width }}" height="{{ $.Params.preview_height }}" loading="lazy" decoding="async">
+        </button>
+        <figcaption>Click the screenshot to enlarge.</figcaption>
+      </figure>
+      {{ end }}
       {{ .Content }}
     </div>
     {{ if $hasToc }}
@@ -54,9 +62,6 @@
     </nav>
     {{ end }}
 
-    {{ if .Site.Params.giscus.repo }}
-      {{ partial "comments.html" . }}
-    {{ end }}
   </footer>
   {{ end }}
 </article>

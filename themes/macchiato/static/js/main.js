@@ -43,48 +43,61 @@
     onScroll();
   }
 
-  /* ---------- Code block headers + copy buttons ---------- */
-  document.querySelectorAll(".highlight").forEach(function (block) {
-    var pre = block.querySelector("pre");
-    if (!pre) return;
+})();
 
-    var header = document.createElement("div");
-    header.className = "code-block-header";
-
-    var dots = document.createElement("span");
-    dots.className = "dots";
-    dots.innerHTML = "<span></span><span></span><span></span>";
-
-    var lang = document.createElement("span");
-    lang.className = "lang";
-    var langAttr = block.getAttribute("data-lang") || "";
-    lang.textContent = langAttr;
-
-    var left = document.createElement("span");
-    left.style.display = "inline-flex";
-    left.style.alignItems = "center";
-    left.style.gap = "0.6rem";
-    left.appendChild(dots);
-    left.appendChild(lang);
-
-    var copyBtn = document.createElement("button");
-    copyBtn.className = "copy-btn";
-    copyBtn.type = "button";
-    copyBtn.textContent = "copy";
-    copyBtn.addEventListener("click", function () {
-      var code = pre.innerText;
-      navigator.clipboard.writeText(code).then(function () {
-        copyBtn.textContent = "copied";
-        copyBtn.classList.add("copied");
-        setTimeout(function () {
-          copyBtn.textContent = "copy";
-          copyBtn.classList.remove("copied");
-        }, 1600);
-      });
+// Project screenshots open in an in-page dialog.
+(function () {
+  var links = document.querySelectorAll('.screenshot-zoom');
+  if (!links.length || typeof HTMLDialogElement === 'undefined') return;
+  var dialog = document.createElement('dialog');
+  dialog.className = 'image-viewer';
+  dialog.setAttribute('aria-label', 'Enlarged project screenshot');
+  var close = document.createElement('button');
+  close.type = 'button';
+  close.className = 'image-viewer__close';
+  close.textContent = '×';
+  close.setAttribute('aria-label', 'Close enlarged screenshot');
+  close.title = 'Close (Escape)';
+  var toolbar = document.createElement('div');
+  toolbar.className = 'image-viewer__toolbar';
+  toolbar.appendChild(close);
+  var image = document.createElement('img');
+  dialog.append(toolbar, image);
+  document.body.appendChild(dialog);
+  var trigger;
+  links.forEach(function (link) {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', function (event) {
+      event.preventDefault();
+      trigger = link;
+      image.src = link.querySelector('img').src;
+      image.alt = link.querySelector('img').alt;
+      dialog.showModal();
+      document.documentElement.classList.add('image-viewer-open');
+      close.focus();
     });
-
-    header.appendChild(left);
-    header.appendChild(copyBtn);
-    block.insertBefore(header, pre);
+  });
+  function closeViewer() {
+    if (dialog.open) dialog.close();
+  }
+  close.addEventListener('click', closeViewer);
+  // Handle both native dialog cancellation and Escape explicitly.
+  dialog.addEventListener('cancel', function (event) {
+    event.preventDefault();
+    closeViewer();
+  });
+  document.addEventListener('keydown', function (event) {
+    if (dialog.open && (event.key === 'Escape' || event.key === 'Esc')) {
+      event.preventDefault();
+      event.stopPropagation();
+      closeViewer();
+    }
+  }, true);
+  dialog.addEventListener('click', function (event) {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('close', function () {
+    document.documentElement.classList.remove('image-viewer-open');
+    if (trigger) trigger.focus();
   });
 })();

@@ -262,20 +262,6 @@ input:focus-visible {
   color: var(--mauve);
 }
 
-.brand__cursor {
-  display: inline-block;
-  width: 0.55ch;
-  margin-left: 0.15em;
-  background: var(--peach);
-  animation: blink 1.1s steps(1) infinite;
-}
-
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
-}
-
 .nav {
   display: flex;
   align-items: center;
@@ -536,180 +522,12 @@ code {
 }
 
 /* =========================================================
-   Code blocks — filename tab, language chip, copy button
-   ========================================================= */
-.highlight {
-  position: relative;
-  margin: 1.6em 0;
-  border-radius: 10px;
-  overflow: hidden;
-  border: 1px solid var(--surface0);
-  box-shadow: var(--shadow);
-}
-
-.highlight pre {
-  margin: 0;
-  padding: 1.1rem 1.2rem;
-  overflow-x: auto;
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 0.87rem;
-  line-height: 1.6;
-  background: var(--mantle) !important;
-}
-
-code {}
-
-.highlight pre code {
-  background: transparent;
-  color: var(--text);
-  padding: 0;
-}
-
-.code-block-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.5rem 0.9rem;
-  background: var(--crust);
-  border-bottom: 1px solid var(--surface0);
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.76rem;
-  color: var(--overlay1);
-}
-
-.code-block-header .dots {
-  display: inline-flex;
-  gap: 5px;
-}
-
-.code-block-header .dots span {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  display: inline-block;
-}
-
-.code-block-header .dots span:nth-child(1) {
-  background: var(--red);
-}
-
-.code-block-header .dots span:nth-child(2) {
-  background: var(--yellow);
-}
-
-.code-block-header .dots span:nth-child(3) {
-  background: var(--green);
-}
-
-.code-block-header .lang {
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-.copy-btn {
-  border: 1px solid var(--surface1);
-  background: var(--surface0);
-  color: var(--subtext0);
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.74rem;
-  padding: 0.25rem 0.6rem;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.copy-btn:hover {
-  background: var(--surface1);
-  color: var(--text);
-}
-
-.copy-btn.copied {
-  color: var(--green);
-  border-color: var(--green);
-}
-
-/* =========================================================
-   Admonition shortcode {{< note >}}
-   ========================================================= */
-.admonition {
-  margin: 1.6em 0;
-  padding: 0.9rem 1.1rem;
-  border-radius: 8px;
-  border: 1px solid var(--surface0);
-  border-left: 4px solid var(--blue);
-  background: var(--mantle);
-}
-
-.admonition-title {
-  font-family: "IBM Plex Mono", monospace;
-  font-weight: 600;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 0.4rem;
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.admonition p:last-child {
-  margin-bottom: 0;
-}
-
-.admonition--note {
-  border-left-color: var(--blue);
-}
-
-.admonition--note .admonition-title {
-  color: var(--blue);
-}
-
-.admonition--tip {
-  border-left-color: var(--green);
-}
-
-.admonition--tip .admonition-title {
-  color: var(--green);
-}
-
-.admonition--warning {
-  border-left-color: var(--yellow);
-}
-
-.admonition--warning .admonition-title {
-  color: var(--yellow);
-}
-
-.admonition--danger {
-  border-left-color: var(--red);
-}
-
-.admonition--danger .admonition-title {
-  color: var(--red);
-}
-
-/* =========================================================
    Home / list — intro + post cards
    ========================================================= */
 .intro {
   padding: 1.2rem 0 0.4rem;
   border-bottom: 1px solid var(--surface0);
   margin-bottom: 2.2rem;
-}
-
-.intro__eyebrow {
-  font-family: "IBM Plex Mono", monospace;
-  color: var(--overlay1);
-  font-size: 0.85rem;
-  margin-bottom: 0.4rem;
-}
-
-.intro__eyebrow .cursor {
-  display: inline-block;
-  width: 0.55ch;
-  background: var(--peach);
-  animation: blink 1.1s steps(1) infinite;
-  margin-left: 2px;
 }
 
 .intro h1 {
@@ -1072,4 +890,72 @@ code {}
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* Real project media */
+.project-card-preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--surface1);
+  border-radius: 7px;
+  margin: 0 0 1rem;
+}
+
+.project-screenshot { margin: 0 0 2rem; }
+.project-screenshot img { width: 100%; height: auto; border: 1px solid var(--surface1); border-radius: 8px; }
+
+/* Simple borderless screenshot popup. */
+.screenshot-zoom { display: block; cursor: zoom-in; }
+button.screenshot-zoom { width: 100%; padding: 0; border: 0; background: transparent; text-align: inherit; }
+.project-screenshot figcaption { margin-top: 0.4rem; font-size: 0.8rem; color: var(--subtext0); }
+.image-viewer-open { overflow: hidden; }
+.image-viewer {
+  width: min(1300px, 92vw);
+  max-width: 92vw;
+  max-height: 90dvh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: white;
+  overflow: visible;
+}
+.image-viewer::backdrop { background: rgb(0 0 0 / 72%); }
+.image-viewer img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 86dvh;
+  object-fit: contain;
+  margin: 0;
+  border: 0;
+  border-radius: 4px;
+  box-shadow: 0 12px 48px rgb(0 0 0 / 35%);
+}
+.image-viewer__toolbar {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+}
+.image-viewer__close {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 72%);
+  color: white;
+  font: 1.8rem/1 sans-serif;
+  cursor: pointer;
+}
+.image-viewer__close:hover { background: black; }
+.image-viewer__close:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .image-viewer[open] { animation: screenshot-pop 160ms ease-out; }
+  @keyframes screenshot-pop { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
 }

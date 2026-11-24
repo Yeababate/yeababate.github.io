@@ -2,16 +2,20 @@
   "title": "Stations Pathfinder",
   "description": "A Go train-routing simulation. I was responsible for the pathfinding algorithm, using BFS and Edmonds–Karp maximum flow to find routes through a capacity-constrained railway network.",
   "summary": "A Go train-routing simulation with capacity-aware pathfinding. My responsibility was the algorithm.",
-  "weight": 5,
+  "weight": 3,
   "technologies": [
     "Go"
   ],
   "source": "https://github.com/Yeababate/pathfinder",
-  "category": "05 / ALGORITHMS · TEAM PROJECT",
+  "category": "03 / ALGORITHMS · TEAM PROJECT",
   "tags": [
     "Go",
     "Algorithms"
-  ]
+  ],
+  "preview": "images/projects/pathfinder.png",
+  "preview_alt": "Stations Pathfinder terminal output showing train routes from jungle to mountain for 10, 50, and 80 trains.",
+  "preview_width": 1919,
+  "preview_height": 969
 }
 
 A command-line train dispatching simulation that reads a railway network and produces turn-by-turn movement instructions for multiple trains.

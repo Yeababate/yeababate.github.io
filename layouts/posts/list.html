@@ -6,7 +6,7 @@
 </header>
 <ul class="post-list">
   {{ range $i, $p := .RegularPages.ByWeight }}
-    {{ partial "post-card.html" (dict "page" $p "index" $i) }}
+    {{ partial "post-card.html" (dict "page" $p "index" $i "showPreview" true) }}
   {{ else }}
     <li>No projects yet.</li>
   {{ end }}
