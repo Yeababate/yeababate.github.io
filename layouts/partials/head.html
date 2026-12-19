@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0e0f11" id="meta-theme-color">
+<meta name="theme-color" content="#24273a" id="meta-theme-color">
 <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} — {{ .Site.Params.author | default .Site.Title }}{{ end }}</title>
 <meta name="description" content="{{ if .Description }}{{ .Description }}{{ else }}{{ .Site.Params.description }}{{ end }}">
 {{ with .Site.Params.author }}<meta name="author" content="{{ . }}">{{ end }}
@@ -35,7 +35,7 @@
       var theme = (saved === "light" || saved === "latte") ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", theme);
       var meta = document.getElementById("meta-theme-color");
-      if (meta) meta.setAttribute("content", theme === "light" ? "#fafaf9" : "#0e0f11");
+      if (meta) meta.setAttribute("content", theme === "light" ? "#eff1f5" : "#24273a");
     } catch (e) {}
   })();
 </script>

@@ -1,7 +1,9 @@
 {{ $page := .page }}
+{{ $index := .index | default 0 }}
+{{ $accentIdx := mod $index 6 }}
 {{ $hasPreview := and .showPreview $page.Params.preview }}
 <li class="project-list__item">
-  <a class="project-item{{ if not $hasPreview }} project-item--text{{ end }}" href="{{ $page.RelPermalink }}">
+  <a class="project-item project-item--accent-{{ $accentIdx }}{{ if not $hasPreview }} project-item--text{{ end }}" href="{{ $page.RelPermalink }}">
     <div class="project-item__body">
       <div class="project-item__head">
         <h3 class="project-item__title">{{ $page.Title }}</h3>
@@ -11,7 +13,10 @@
         <p class="project-item__desc">{{ . }}</p>
       {{ end }}
       {{ with $page.Params.technologies }}
-        <p class="project-item__tech">{{ delimit . " · " }}</p>
+        <p class="project-item__tech">
+          <span class="project-item__dot" aria-hidden="true"></span>
+          <span>{{ delimit . " · " }}</span>
+        </p>
       {{ end }}
     </div>
     {{ if $hasPreview }}

@@ -9,7 +9,7 @@
   function applyTheme(theme) {
     root.setAttribute("data-theme", theme);
     if (metaTheme) {
-      metaTheme.setAttribute("content", theme === "light" ? "#fafaf9" : "#0e0f11");
+      metaTheme.setAttribute("content", theme === "light" ? "#eff1f5" : "#24273a");
     }
   }
 
