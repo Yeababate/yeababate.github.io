@@ -18,7 +18,7 @@ I'm Yeabsira Guangul, a software developer focusing on Go, backend systems, and 
 
 ## Projects
 
-My work includes the Money Core for Lease Loop, backend development for a book discussion forum, pathfinding algorithms for a train-routing simulation, a Go movies REST API, a server-rendered car catalogue, and a text-art encoder/decoder tool.
+My work includes backend development for a book discussion forum, pathfinding algorithms for a train-routing simulation, a Go movies REST API, a server-rendered car catalogue, a text-art encoder/decoder tool, and contributing to Lease Loop during a hackathon.
 
 [Explore my projects &rarr;](/posts/)
 

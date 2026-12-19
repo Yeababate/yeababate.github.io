@@ -1,8 +1,8 @@
 {
   "title": "Lease Loop",
-  "role": "Hackathon · Money Core",
-  "description": "A team leasing app built for the Northfina × Hive Helsinki hackathon. I contributed specifically to the Money Core: quotes, contract pricing, and invoices.",
-  "summary": "A team leasing app built for the Northfina × Hive Helsinki hackathon. I contributed specifically to the Money Core: quotes, contract pricing, and invoices.",
+  "role": "Hackathon · Team project",
+  "description": "A team leasing app built during the Northfina × Hive Helsinki hackathon. I contributed to the quotes, contract pricing, and invoicing flow.",
+  "summary": "A team leasing app built during the Northfina × Hive Helsinki hackathon. I contributed to the quotes, contract pricing, and invoicing flow.",
   "weight": 1,
   "technologies": [
     "TypeScript",
@@ -25,7 +25,7 @@
 
 ## My contribution
 
-Lease Loop was a team project for the Northfina × Hive Helsinki hackathon. I owned the Money Core: saving the original quote, checking the final price at signing, and recording the agreed rent, buyout, and dealer discount.
+Lease Loop was a team project built during the Northfina × Hive Helsinki hackathon. I helped work on the quotes, pricing, and invoicing flow—saving initial quotes, checking totals at signing, and tracking agreed rent, buyout, and discounts.
 
 A key concern in this part of the system is keeping the agreed monthly net rent consistent while clearly explaining changes in invoice totals caused by VAT.
 
