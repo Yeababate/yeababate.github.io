@@ -3,12 +3,12 @@
   "role": "Team project · Pathfinding algorithm",
   "description": "A Go train-routing simulation. I was responsible for the pathfinding algorithm, using BFS and Edmonds–Karp maximum flow to find routes through a capacity-constrained railway network.",
   "summary": "A Go train-routing simulation with capacity-aware pathfinding. My responsibility was the algorithm.",
-  "weight": 3,
+  "weight": 2,
   "technologies": [
     "Go"
   ],
   "source": "https://github.com/Yeababate/pathfinder",
-  "category": "03 / ALGORITHMS · TEAM PROJECT",
+  "category": "02 / ALGORITHMS · TEAM PROJECT",
   "tags": [
     "Go",
     "Algorithms"

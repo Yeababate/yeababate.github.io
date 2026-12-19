@@ -1,7 +1,6 @@
 baseURL = "https://yeababate.github.io/"
 languageCode = "en-us"
 title = "Yeabsira Guangul | Portfolio"
-theme = "macchiato"
 
 [module]
   [module.hugoVersion]

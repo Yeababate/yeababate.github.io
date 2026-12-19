@@ -3,7 +3,7 @@
   "role": "Team project · Backend",
   "description": "A Go and SQLite forum for book discussions, comments, reactions, and full-text search. My contribution focused on the backend.",
   "summary": "A Go and SQLite forum for book discussions, comments, reactions, and full-text search. My contribution focused on the backend.",
-  "weight": 2,
+  "weight": 1,
   "technologies": [
     "Go",
     "SQLite",
@@ -11,7 +11,7 @@
     "JavaScript"
   ],
   "source": "https://github.com/Yeababate/forum",
-  "category": "02 / FULL-STACK WEB",
+  "category": "01 / FULL-STACK WEB",
   "tags": [
     "Go",
     "SQLite"

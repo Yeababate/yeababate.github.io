@@ -3,14 +3,14 @@
   "role": "Team project · Backend REST API",
   "description": "A Go REST API for movies, actors, and genres. I contributed across the project, which includes SQLite persistence, filtering, pagination, and API-key authentication.",
   "summary": "A Go REST API for movies, actors, and genres. I contributed across the project, which includes SQLite persistence, filtering, pagination, and API-key authentication.",
-  "weight": 5,
+  "weight": 3,
   "technologies": [
     "Go",
     "REST API",
     "SQLite"
   ],
   "source": "https://github.com/Yeababate/movies-api",
-  "category": "05 / BACKEND DEVELOPMENT",
+  "category": "03 / BACKEND DEVELOPMENT",
   "tags": [
     "Go",
     "SQLite"
