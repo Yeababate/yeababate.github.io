@@ -24,4 +24,26 @@ My work includes the Money Core for Lease Loop, backend development for a book d
 
 ## Let's connect
 
-Find my code on [GitHub](https://github.com/Yeababate), connect with me on [LinkedIn](https://www.linkedin.com/in/yeabsira-guangul-aa35a7279/), or reach out via email at [yeababate1990@gmail.com](mailto:yeababate1990@gmail.com).
+<ul class="connect-list">
+  <li>
+    <a class="connect-item connect-item--mauve" href="https://github.com/Yeababate" target="_blank" rel="noopener noreferrer">
+      <span class="connect-item__label">GitHub</span>
+      <span class="connect-item__value">github.com/Yeababate</span>
+      <span class="connect-item__arrow" aria-hidden="true">&#8599;</span>
+    </a>
+  </li>
+  <li>
+    <a class="connect-item connect-item--blue" href="https://www.linkedin.com/in/yeabsira-guangul-aa35a7279/" target="_blank" rel="noopener noreferrer">
+      <span class="connect-item__label">LinkedIn</span>
+      <span class="connect-item__value">Yeabsira Guangul</span>
+      <span class="connect-item__arrow" aria-hidden="true">&#8599;</span>
+    </a>
+  </li>
+  <li>
+    <a class="connect-item connect-item--teal" href="mailto:yeababate1990@gmail.com">
+      <span class="connect-item__label">Email</span>
+      <span class="connect-item__value">yeababate1990@gmail.com</span>
+      <span class="connect-item__arrow" aria-hidden="true">&#8599;</span>
+    </a>
+  </li>
+</ul>
