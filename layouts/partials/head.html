@@ -1,0 +1,41 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e0f11" id="meta-theme-color">
+<title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} — {{ .Site.Params.author | default .Site.Title }}{{ end }}</title>
+<meta name="description" content="{{ if .Description }}{{ .Description }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+{{ with .Site.Params.author }}<meta name="author" content="{{ . }}">{{ end }}
+
+<!-- Open Graph -->
+<meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }}{{ end }}">
+<meta property="og:description" content="{{ if .Description }}{{ .Description }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:url" content="{{ .Permalink }}">
+{{ with .Params.preview }}<meta property="og:image" content="{{ . | absURL }}">{{ else }}{{ with .Site.Params.socialImage }}<meta property="og:image" content="{{ . | absURL }}">{{ end }}{{ end }}
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="canonical" href="{{ .Permalink }}">
+{{ with .Site.Params.favicon }}<link rel="icon" type="image/svg+xml" href="{{ . | relURL }}">{{ end }}
+{{ range .AlternativeOutputFormats -}}
+  <link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink | safeURL }}" title="{{ $.Site.Title }}">
+{{ end -}}
+
+<!-- Fonts: Inter (editorial sans) + IBM Plex Mono (quiet technical metadata & code) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="{{ "css/main.css" | relURL }}?v={{ readFile "static/css/main.css" | sha256 }}">
+{{ range .Site.Params.customCSS }}<link rel="stylesheet" href="{{ . | relURL }}">{{ end }}
+
+<!-- Applied before paint to prevent theme flash -->
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem("portfolio-theme") || localStorage.getItem("macchiato-theme");
+      var theme = (saved === "light" || saved === "latte") ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", theme);
+      var meta = document.getElementById("meta-theme-color");
+      if (meta) meta.setAttribute("content", theme === "light" ? "#fafaf9" : "#0e0f11");
+    } catch (e) {}
+  })();
+</script>

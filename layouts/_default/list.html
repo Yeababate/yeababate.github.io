@@ -1,0 +1,19 @@
+{{ define "main" }}
+<header class="page-header">
+  <div class="page-header__row">
+    <h1>{{ .Title }}</h1>
+    <span class="page-header__count">{{ len .Pages }} {{ if eq (len .Pages) 1 }}item{{ else }}items{{ end }}</span>
+  </div>
+  {{ with .Content }}
+    <div class="page-header__desc">{{ . }}</div>
+  {{ end }}
+</header>
+
+<ul class="project-list">
+  {{ range $i, $p := .Pages.ByWeight }}
+    {{ partial "post-card.html" (dict "page" $p "index" $i "showPreview" true) }}
+  {{ else }}
+    <li class="empty-state">Nothing here yet.</li>
+  {{ end }}
+</ul>
+{{ end }}

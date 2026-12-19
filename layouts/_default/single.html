@@ -1,0 +1,82 @@
+{{ define "main" }}
+{{ $isPost := eq .Type "posts" }}
+
+<article class="article{{ if not $isPost }} article--page{{ end }}">
+  {{ if $isPost }}
+    <p class="back-link">
+      <a href="{{ "posts/" | relURL }}"><span aria-hidden="true">&larr;</span> Projects</a>
+    </p>
+  {{ end }}
+
+  <header class="page-header">
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}
+      <p class="page-header__desc">{{ . }}</p>
+    {{ end }}
+    {{ if $isPost }}
+      <div class="project-meta">
+        {{ with .Params.technologies }}
+          <span class="project-meta__tech">{{ delimit . " · " }}</span>
+        {{ end }}
+        {{ with .Params.source }}
+          <a class="project-meta__source" href="{{ . }}" target="_blank" rel="noopener noreferrer">
+            GitHub <span aria-hidden="true">&#8599;</span>
+          </a>
+        {{ end }}
+      </div>
+    {{ end }}
+  </header>
+
+  {{ with .Params.preview }}
+    <figure class="project-screenshot">
+      <button type="button" class="screenshot-zoom" aria-label="Enlarge screenshot of {{ $.Title }}">
+        <img
+          src="{{ . | relURL }}"
+          alt="{{ $.Params.preview_alt }}"
+          width="{{ $.Params.preview_width }}"
+          height="{{ $.Params.preview_height }}"
+          decoding="async"
+        >
+      </button>
+      <figcaption>Click image to enlarge</figcaption>
+    </figure>
+  {{ end }}
+
+  <div class="content">
+    {{ .Content }}
+  </div>
+
+  {{ if $isPost }}
+    {{ $pages := .CurrentSection.RegularPages.ByWeight }}
+    {{ $prev := false }}
+    {{ $next := false }}
+    {{ range $i, $p := $pages }}
+      {{ if eq $p.RelPermalink $.RelPermalink }}
+        {{ if gt $i 0 }}{{ $prev = index $pages (sub $i 1) }}{{ end }}
+        {{ if lt (add $i 1) (len $pages) }}{{ $next = index $pages (add $i 1) }}{{ end }}
+      {{ end }}
+    {{ end }}
+
+    {{ if or $prev $next }}
+      <nav class="post-nav" aria-label="Project navigation">
+        {{ with $prev }}
+          <a class="post-nav__link post-nav--prev" href="{{ .RelPermalink }}">
+            <span class="post-nav__label">&larr; Previous</span>
+            <span class="post-nav__title">{{ .Title }}</span>
+          </a>
+        {{ else }}
+          <span></span>
+        {{ end }}
+        {{ with $next }}
+          <a class="post-nav__link post-nav--next" href="{{ .RelPermalink }}">
+            <span class="post-nav__label">Next &rarr;</span>
+            <span class="post-nav__title">{{ .Title }}</span>
+          </a>
+        {{ else }}
+          <span></span>
+        {{ end }}
+      </nav>
+    {{ end }}
+  {{ end }}
+</article>
+{{ end }}
