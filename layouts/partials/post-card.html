@@ -1,34 +1,62 @@
 {{ $page := .page }}
 {{ $index := .index | default 0 }}
+{{ $variant := .variant | default "card" }}
 {{ $accentIdx := mod $index 6 }}
-{{ $hasPreview := and .showPreview $page.Params.preview }}
-<li class="project-list__item">
-  <a class="project-item project-item--accent-{{ $accentIdx }}{{ if not $hasPreview }} project-item--text{{ end }}" href="{{ $page.RelPermalink }}">
-    <div class="project-item__body">
-      <div class="project-item__head">
-        <h3 class="project-item__title">{{ $page.Title }}</h3>
-        <span class="project-item__arrow" aria-hidden="true">&rarr;</span>
+
+{{ if eq $variant "compact" }}
+<li class="project-index__item">
+  <a class="project-row project-item--accent-{{ $accentIdx }}" href="{{ $page.RelPermalink }}">
+    <div class="project-row__top">
+      <div class="project-row__heading">
+        <span class="project-item__dot" aria-hidden="true"></span>
+        <h3 class="project-row__title">{{ $page.Title }}</h3>
+        <span class="project-row__arrow" aria-hidden="true">&rarr;</span>
+      </div>
+      {{ with $page.Params.technologies }}
+        <span class="project-row__tech">{{ delimit . " · " }}</span>
+      {{ end }}
+    </div>
+    {{ with ($page.Params.summary | default $page.Description) }}
+      <p class="project-row__desc">{{ . }}</p>
+    {{ end }}
+  </a>
+</li>
+{{ else }}
+<li class="project-grid__item">
+  <a class="project-card project-item--accent-{{ $accentIdx }}" href="{{ $page.RelPermalink }}">
+    <div class="project-card__media">
+      {{ with $page.Params.preview }}
+        <img
+          src="{{ . | relURL }}"
+          alt="{{ $page.Params.preview_alt }}"
+          width="{{ $page.Params.preview_width }}"
+          height="{{ $page.Params.preview_height }}"
+        >
+      {{ else }}
+        <div class="project-card__placeholder" aria-hidden="true">
+          <span class="project-card__placeholder-code">[5 #] &rarr; #####</span>
+          <span class="project-card__placeholder-label">{{ $page.Title }}</span>
+        </div>
+      {{ end }}
+    </div>
+    <div class="project-card__body">
+      {{ with $page.Params.role }}
+        <p class="project-card__role">{{ . }}</p>
+      {{ end }}
+      <div class="project-card__head">
+        <h3 class="project-card__title">{{ $page.Title }}</h3>
+        <span class="project-card__arrow" aria-hidden="true">&rarr;</span>
       </div>
       {{ with ($page.Params.summary | default $page.Description) }}
-        <p class="project-item__desc">{{ . }}</p>
+        <p class="project-card__desc">{{ . }}</p>
       {{ end }}
       {{ with $page.Params.technologies }}
-        <p class="project-item__tech">
+        <p class="project-item__tech project-card__tech">
           <span class="project-item__dot" aria-hidden="true"></span>
           <span>{{ delimit . " · " }}</span>
         </p>
       {{ end }}
     </div>
-    {{ if $hasPreview }}
-      <div class="project-item__media">
-        <img
-          src="{{ $page.Params.preview | relURL }}"
-          alt="{{ $page.Params.preview_alt }}"
-          width="{{ $page.Params.preview_width }}"
-          height="{{ $page.Params.preview_height }}"
-          decoding="async"
-        >
-      </div>
-    {{ end }}
   </a>
 </li>
+{{ end }}

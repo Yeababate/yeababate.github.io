@@ -23,13 +23,13 @@
 
 <section class="projects-section" aria-labelledby="selected-projects-heading">
   <div class="section-head">
-    <h2 id="selected-projects-heading" class="section-label">Selected projects</h2>
-    <a class="section-link" href="{{ "posts/" | relURL }}">All projects <span aria-hidden="true">&rarr;</span></a>
+    <h2 id="selected-projects-heading" class="section-label">Selected work</h2>
+    <a class="section-link" href="{{ "posts/" | relURL }}">All {{ len $sectionPages }} projects <span aria-hidden="true">&rarr;</span></a>
   </div>
 
-  <ul class="project-list">
+  <ul class="project-index">
     {{ range $i, $p := $featured }}
-      {{ partial "post-card.html" (dict "page" $p "index" $i "showPreview" true) }}
+      {{ partial "post-card.html" (dict "page" $p "index" $i "variant" "compact") }}
     {{ else }}
       <li class="empty-state">No projects yet.</li>
     {{ end }}

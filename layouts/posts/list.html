@@ -12,9 +12,9 @@
   {{ end }}
 </header>
 
-<ul class="project-list">
+<ul class="project-grid">
   {{ range $i, $p := .RegularPages.ByWeight }}
-    {{ partial "post-card.html" (dict "page" $p "index" $i "showPreview" true) }}
+    {{ partial "post-card.html" (dict "page" $p "index" $i "variant" "card") }}
   {{ else }}
     <li class="empty-state">No projects yet.</li>
   {{ end }}
