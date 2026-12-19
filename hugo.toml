@@ -20,7 +20,7 @@ enableRobotsTXT = true
   [params.social]
     github = "https://github.com/Yeababate"
     linkedin = "https://www.linkedin.com/in/yeabsira-guangul-aa35a7279/"
-    # email = "your@email.com"
+    email = "yeababate1990@gmail.com"
 
 [menu]
   [[menu.main]]

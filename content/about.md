@@ -24,4 +24,4 @@ My work includes the Money Core for Lease Loop, backend development for a book d
 
 ## Let's connect
 
-Find my code on [GitHub](https://github.com/Yeababate) or connect with me on [LinkedIn](https://www.linkedin.com/in/yeabsira-guangul-aa35a7279/).
+Find my code on [GitHub](https://github.com/Yeababate), connect with me on [LinkedIn](https://www.linkedin.com/in/yeabsira-guangul-aa35a7279/), or reach out via email at [yeababate1990@gmail.com](mailto:yeababate1990@gmail.com).
