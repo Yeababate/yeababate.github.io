@@ -12,20 +12,15 @@ paginate = 6
 enableRobotsTXT = true
 
 [params]
-  author = "Yeabsira"
-  description = "Projects and experiments in Go and web development."
+  author = "Yeabsira Guangul"
   tagline = "Learning by building."
+  description = "Software developer building dependable backends in Go and clean web applications."
   favicon = "favicon.svg"
-  wideLayout = false
-
-  [params.prompt]
-    user = "yeabsira"
-    host = "portfolio"
-    path = "~/projects"
 
   [params.social]
     github = "https://github.com/Yeababate"
     linkedin = "https://www.linkedin.com/in/yeabsira-guangul-aa35a7279/"
+    # email = "your@email.com"
 
 [menu]
   [[menu.main]]
@@ -40,7 +35,6 @@ enableRobotsTXT = true
     name = "About"
     url = "/about/"
     weight = 4
-
 
 [markup]
   [markup.goldmark.renderer]

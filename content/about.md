@@ -1,25 +1,27 @@
 ---
 title: "About"
-
 ---
-I'm Yeabsira, a software developer learning Go and exploring the space between clean interfaces and dependable backends. This is my corner of the internet to share what I build and what I learn.
+I'm Yeabsira Guangul, a software developer focusing on Go, backend systems, and the space between dependable servers and clean web interfaces. This is my corner of the internet to share what I build and what I learn.
 
 ## What I'm working with
 
-- Go
-- HTML and CSS
-- JavaScript
-- Git
-- SQLite
+<ul class="stack-list">
+  <li>Go</li>
+  <li>TypeScript</li>
+  <li>Next.js</li>
+  <li>SQLite</li>
+  <li>Prisma</li>
+  <li>JavaScript</li>
+  <li>HTML / CSS</li>
+  <li>Git</li>
+</ul>
 
 ## Projects
 
-My work includes backend development for a book discussion forum, contributions across a movies REST API, a text-art encoder/decoder interface, and the Money Core for Lease Loop. I was also responsible for the algorithm in Stations Pathfinder, a train-routing simulation.
+My work includes the Money Core for Lease Loop, backend development for a book discussion forum, pathfinding algorithms for a train-routing simulation, a Go movies REST API, a server-rendered car catalogue, and a text-art encoder/decoder tool.
 
-[Explore my projects](/posts/)
+[Explore my projects &rarr;](/posts/)
 
 ## Let's connect
 
-Find my code on [GitHub](https://github.com/Yeababate).
-
-Connect with me on [LinkedIn](https://www.linkedin.com/in/yeabsira-guangul-aa35a7279/).
+Find my code on [GitHub](https://github.com/Yeababate) or connect with me on [LinkedIn](https://www.linkedin.com/in/yeabsira-guangul-aa35a7279/).

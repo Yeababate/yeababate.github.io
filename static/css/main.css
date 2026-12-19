@@ -595,6 +595,16 @@ html[data-theme="light"] .theme-toggle .icon-moon {
   border-bottom: 1px solid var(--border);
 }
 
+.page-header__eyebrow {
+  margin: 0 0 0.55rem;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--lavender);
+}
+
 .page-header__row {
   display: flex;
   align-items: baseline;
@@ -712,6 +722,26 @@ html[data-theme="light"] .theme-toggle .icon-moon {
 
 .content li::marker {
   color: var(--accent-warm);
+}
+
+.content ul.stack-list {
+  list-style: none;
+  padding-left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.85rem 0 1.75rem;
+}
+
+.content ul.stack-list li {
+  margin: 0;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.8rem;
+  color: var(--text);
 }
 
 .content strong {

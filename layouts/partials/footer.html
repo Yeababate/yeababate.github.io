@@ -8,6 +8,9 @@
       {{ with .Site.Params.social.linkedin }}
         <li><a href="{{ . }}" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
       {{ end }}
+      {{ with .Site.Params.social.email }}
+        <li><a href="mailto:{{ . }}">Email</a></li>
+      {{ end }}
     </ul>
   </div>
 </footer>

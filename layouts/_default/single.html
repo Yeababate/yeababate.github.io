@@ -9,6 +9,11 @@
   {{ end }}
 
   <header class="page-header">
+    {{ if $isPost }}
+      {{ with .Params.role }}
+        <p class="page-header__eyebrow">{{ . }}</p>
+      {{ end }}
+    {{ end }}
     <h1>{{ .Title }}</h1>
     {{ with .Description }}
       <p class="page-header__desc">{{ . }}</p>

@@ -1,5 +1,6 @@
 {
   "title": "ART Interface",
+  "role": "Web tool · Go & Tailwind CSS",
   "description": "A browser-based tool for encoding and decoding text art. A Go server renders the interface, processes form input, and returns the result with clear validation feedback.",
   "summary": "A browser-based tool for encoding and decoding text art. A Go server renders the interface, processes form input, and returns the result with clear validation feedback.",
   "weight": 6,
@@ -16,14 +17,10 @@
   ]
 }
 
-A browser-based tool for encoding and decoding text art. A Go server renders the interface, processes form input, and returns the result with clear validation feedback.
-
 ## What it does
 
-A browser-based interface for encoding and decoding text art. Submit art or bracket notation, choose an action, and see the processed output. Invalid input is preserved for correction.
+Submit text art or bracket notation, choose an encode or decode action, and inspect the processed output directly in the browser. Invalid input is preserved alongside clear validation feedback so it can be fixed without retyping.
 
 ## Under the hood
 
-Go handles form submissions and renders pages with html/template. Tailwind CSS styles the interface.
-
-[View source on GitHub](https://github.com/Yeababate/interface)
+A Go server handles form submissions and renders pages with `html/template`, styled cleanly with Tailwind CSS.

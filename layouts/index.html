@@ -11,6 +11,9 @@
     {{ with .Site.Params.social.linkedin }}
       <a href="{{ . }}" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">&#8599;</span></a>
     {{ end }}
+    {{ with .Site.Params.social.email }}
+      <a href="mailto:{{ . }}">Email <span aria-hidden="true">&#8599;</span></a>
+    {{ end }}
     <a href="{{ "about/" | relURL }}">About <span aria-hidden="true">&rarr;</span></a>
   </div>
 </section>
