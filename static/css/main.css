@@ -369,12 +369,20 @@ html[data-theme="light"] .theme-toggle .icon-moon {
   font-size: 0.9rem;
 }
 
-.intro__links a {
+.intro__links a,
+.intro__links button.copy-email {
   color: var(--text-muted);
   text-decoration: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  transition: color 0.15s ease;
 }
 
-.intro__links a:hover {
+.intro__links a:hover,
+.intro__links button.copy-email:hover {
   color: var(--accent-alt);
 }
 
@@ -761,11 +769,17 @@ html[data-theme="light"] .theme-toggle .icon-moon {
   grid-template-columns: 110px minmax(0, 1fr) auto;
   align-items: center;
   gap: 1rem;
+  width: calc(100% + 1.5rem);
   padding: 0.9rem 0.75rem;
   margin: 0 -0.75rem;
+  border: 0;
   border-radius: 10px;
+  background: transparent;
+  font: inherit;
+  text-align: left;
   text-decoration: none;
   color: inherit;
+  cursor: pointer;
   transition: background-color 0.16s ease;
 }
 
@@ -809,10 +823,27 @@ html[data-theme="light"] .theme-toggle .icon-moon {
   color: var(--item-accent, var(--accent));
 }
 
+.connect-item__status {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.74rem;
+  color: var(--text-subtle);
+  transition: color 0.16s ease;
+}
+
+.connect-item:hover .connect-item__status {
+  color: var(--item-accent, var(--accent));
+}
+
+.connect-item.is-copied .connect-item__status,
+.copy-email.is-copied {
+  color: var(--green);
+}
+
 @media (max-width: 520px) {
   .connect-item {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 0.2rem 1rem;
+    width: 100%;
     padding: 0.85rem 0;
     margin: 0;
     border-radius: 0;
@@ -826,7 +857,8 @@ html[data-theme="light"] .theme-toggle .icon-moon {
     grid-column: 1;
   }
 
-  .connect-item__arrow {
+  .connect-item__arrow,
+  .connect-item__status {
     grid-row: 1 / span 2;
     grid-column: 2;
   }
@@ -1117,13 +1149,26 @@ html[data-theme="light"] .theme-toggle .icon-moon {
   gap: 0.75rem 1.25rem;
 }
 
-.site-footer a {
+.site-footer a,
+.site-footer button.copy-email {
   color: var(--text-subtle);
   text-decoration: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  transition: color 0.15s ease;
 }
 
-.site-footer a:hover {
+.site-footer a:hover,
+.site-footer button.copy-email:hover {
   color: var(--accent);
+}
+
+.intro__links button.copy-email.is-copied,
+.site-footer button.copy-email.is-copied {
+  color: var(--green);
 }
 
 .footer-links {

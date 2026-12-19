@@ -57,6 +57,64 @@
     });
   }
 
+  /* ---------- Click-to-copy email links ---------- */
+  var copyLinks = document.querySelectorAll("[data-copy-email]");
+  if (copyLinks.length) {
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).catch(function () {
+          fallbackCopy(text);
+        });
+      }
+      fallbackCopy(text);
+      return Promise.resolve();
+    }
+
+    function fallbackCopy(text) {
+      var input = document.createElement("textarea");
+      input.value = text;
+      input.setAttribute("readonly", "");
+      input.style.position = "fixed";
+      input.style.opacity = "0";
+      document.body.appendChild(input);
+      input.select();
+      try {
+        document.execCommand("copy");
+      } catch (e) {}
+      document.body.removeChild(input);
+    }
+
+    copyLinks.forEach(function (link) {
+      var timer = null;
+      var statusEl = link.querySelector(".connect-item__status");
+      var originalText = statusEl ? statusEl.textContent : link.textContent;
+
+      link.addEventListener("click", function (event) {
+        event.preventDefault();
+        var email = link.getAttribute("data-copy-email");
+        if (!email) return;
+
+        copyText(email).then(function () {
+          link.classList.add("is-copied");
+          if (statusEl) {
+            statusEl.textContent = "Copied";
+          } else {
+            link.textContent = "Copied";
+          }
+          if (timer) clearTimeout(timer);
+          timer = setTimeout(function () {
+            link.classList.remove("is-copied");
+            if (statusEl) {
+              statusEl.textContent = originalText;
+            } else {
+              link.textContent = originalText;
+            }
+          }, 2000);
+        });
+      });
+    });
+  }
+
   /* ---------- Project screenshot lightbox ---------- */
   var triggers = document.querySelectorAll(".screenshot-zoom");
   if (!triggers.length || typeof HTMLDialogElement === "undefined") return;

@@ -40,10 +40,10 @@ My work includes the Money Core for Lease Loop, backend development for a book d
     </a>
   </li>
   <li>
-    <a class="connect-item connect-item--teal" href="mailto:yeababate1990@gmail.com">
+    <button type="button" class="connect-item connect-item--teal" data-copy-email="yeababate1990@gmail.com" title="Copy email address">
       <span class="connect-item__label">Email</span>
       <span class="connect-item__value">yeababate1990@gmail.com</span>
-      <span class="connect-item__arrow" aria-hidden="true">&#8599;</span>
-    </a>
+      <span class="connect-item__status" aria-live="polite">Copy</span>
+    </button>
   </li>
 </ul>
