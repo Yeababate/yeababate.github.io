@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#24273a" id="meta-theme-color">
-<title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} — {{ .Site.Params.author | default .Site.Title }}{{ end }}</title>
+<meta name="theme-color" content="#232c3b" id="meta-theme-color">
+<title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Params.author | default .Site.Title }}{{ end }}</title>
 <meta name="description" content="{{ if .Description }}{{ .Description }}{{ else }}{{ .Site.Params.description }}{{ end }}">
 {{ with .Site.Params.author }}<meta name="author" content="{{ . }}">{{ end }}
 
@@ -26,16 +26,3 @@
 
 <link rel="stylesheet" href="{{ "css/main.css" | relURL }}?v={{ readFile "static/css/main.css" | sha256 }}">
 {{ range .Site.Params.customCSS }}<link rel="stylesheet" href="{{ . | relURL }}">{{ end }}
-
-<!-- Applied before paint to prevent theme flash -->
-<script>
-  (function () {
-    try {
-      var saved = localStorage.getItem("portfolio-theme") || localStorage.getItem("macchiato-theme");
-      var theme = (saved === "light" || saved === "latte") ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", theme);
-      var meta = document.getElementById("meta-theme-color");
-      if (meta) meta.setAttribute("content", theme === "light" ? "#eff1f5" : "#24273a");
-    } catch (e) {}
-  })();
-</script>

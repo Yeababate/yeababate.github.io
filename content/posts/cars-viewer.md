@@ -3,7 +3,7 @@
   "role": "Web application · Go & Express",
   "description": "A Go web application for browsing a car catalogue, searching and filtering vehicles, viewing details, and comparing two cars side by side.",
   "summary": "A server-rendered car catalogue with search, filters, detailed pages, and side-by-side comparison.",
-  "weight": 4,
+  "weight": 5,
   "technologies": [
     "Go",
     "HTML",
@@ -12,7 +12,7 @@
     "Express"
   ],
   "source": "https://github.com/Yeababate/viewer",
-  "category": "04 / WEB DEVELOPMENT",
+  "category": "05 / WEB DEVELOPMENT",
   "tags": [
     "Go",
     "Web"

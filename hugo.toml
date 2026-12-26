@@ -13,7 +13,7 @@ enableRobotsTXT = true
 [params]
   author = "Yeabsira Guangul"
   tagline = "Learning by building."
-  description = "Software developer building dependable backends in Go and clean web applications."
+  description = "Software developer working with Go, Node.js, and TypeScript to build REST APIs, full-stack web apps, and clean interfaces."
   favicon = "favicon.svg"
 
   [params.social]

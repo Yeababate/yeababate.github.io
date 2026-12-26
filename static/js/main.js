@@ -1,30 +1,6 @@
 (function () {
   "use strict";
 
-  /* ---------- Theme toggle (dark <-> light), persisted ---------- */
-  var root = document.documentElement;
-  var STORAGE_KEY = "portfolio-theme";
-  var metaTheme = document.getElementById("meta-theme-color");
-
-  function applyTheme(theme) {
-    root.setAttribute("data-theme", theme);
-    if (metaTheme) {
-      metaTheme.setAttribute("content", theme === "light" ? "#eff1f5" : "#24273a");
-    }
-  }
-
-  var toggleBtn = document.getElementById("theme-toggle");
-  if (toggleBtn) {
-    toggleBtn.addEventListener("click", function () {
-      var current = root.getAttribute("data-theme") === "light" ? "light" : "dark";
-      var next = current === "dark" ? "light" : "dark";
-      applyTheme(next);
-      try {
-        localStorage.setItem(STORAGE_KEY, next);
-      } catch (e) {}
-    });
-  }
-
   /* ---------- Mobile navigation ---------- */
   var navToggle = document.getElementById("nav-toggle");
   var nav = document.getElementById("site-nav");
@@ -54,6 +30,19 @@
       ) {
         closeNav();
       }
+    });
+  }
+
+  /* ---------- Subtle pointer spotlight on project rows & cards ---------- */
+  var finePointer = window.matchMedia && window.matchMedia("(pointer: fine)").matches;
+  var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (finePointer && !reducedMotion) {
+    document.querySelectorAll(".project-row, .project-card").forEach(function (el) {
+      el.addEventListener("mousemove", function (event) {
+        var rect = el.getBoundingClientRect();
+        el.style.setProperty("--mx", event.clientX - rect.left + "px");
+        el.style.setProperty("--my", event.clientY - rect.top + "px");
+      });
     });
   }
 

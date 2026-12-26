@@ -3,14 +3,14 @@
   "role": "Web tool · Go & Tailwind CSS",
   "description": "A browser-based tool for encoding and decoding text art. A Go server renders the interface, processes form input, and returns the result with clear validation feedback.",
   "summary": "A browser-based tool for encoding and decoding text art. A Go server renders the interface, processes form input, and returns the result with clear validation feedback.",
-  "weight": 6,
+  "weight": 7,
   "technologies": [
     "Go",
     "html/template",
     "Tailwind CSS"
   ],
   "source": "https://github.com/Yeababate/interface",
-  "category": "06 / CREATIVE TOOLS",
+  "category": "07 / CREATIVE TOOLS",
   "tags": [
     "Go",
     "Tailwind CSS"

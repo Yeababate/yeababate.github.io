@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#8be0ff" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#232c3b" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dotGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="20" cy="20" r="1.4" fill="#bae6fd" fill-opacity="0.1"/>
+    </pattern>
+  </defs>
+
+  <!-- Base slate backdrop matching Cool Slate & Ice -->
+  <rect width="1600" height="1000" fill="#232c3b"/>
+  <rect width="1600" height="1000" fill="url(#dotGrid)"/>
+  <rect width="1600" height="1000" fill="url(#bgGlow)"/>
+
+  <!-- Left Panel: Endpoints -->
+  <rect x="160" y="160" width="600" height="580" rx="22" fill="#2c374a" stroke="#bae6fd" stroke-opacity="0.18" stroke-width="2"/>
+
+  <!-- Left Panel Header -->
+  <text x="200" y="216" fill="#90a4be" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" letter-spacing="2">ENDPOINTS</text>
+  <rect x="520" y="188" width="204" height="42" rx="21" fill="#354259" stroke="#8be0ff" stroke-opacity="0.32" stroke-width="1.5"/>
+  <circle cx="546" cy="209" r="5" fill="#6ee7b7"/>
+  <text x="564" y="216" fill="#bfd0e4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18">X-API-Key</text>
+  <line x1="200" y1="252" x2="720" y2="252" stroke="#bae6fd" stroke-opacity="0.12" stroke-width="1.5"/>
+
+  <!-- Endpoint Row 1 (Active GET) -->
+  <rect x="188" y="276" width="544" height="76" rx="14" fill="#354259" stroke="#8be0ff" stroke-opacity="0.4" stroke-width="1.5"/>
+  <rect x="208" y="294" width="90" height="40" rx="10" fill="#6ee7b7" fill-opacity="0.16"/>
+  <text x="253" y="321" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" font-weight="600">GET</text>
+  <text x="318" y="322" fill="#f3f7fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22">/api/movies?page=1</text>
+
+  <!-- Endpoint Row 2 (POST) -->
+  <rect x="208" y="382" width="90" height="40" rx="10" fill="#8be0ff" fill-opacity="0.16"/>
+  <text x="253" y="409" text-anchor="middle" fill="#8be0ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" font-weight="600">POST</text>
+  <text x="318" y="410" fill="#bfd0e4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22">/api/movies</text>
+
+  <!-- Endpoint Row 3 (PATCH) -->
+  <rect x="208" y="462" width="90" height="40" rx="10" fill="#a5b4fc" fill-opacity="0.18"/>
+  <text x="253" y="489" text-anchor="middle" fill="#a5b4fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" font-weight="600">PATCH</text>
+  <text x="318" y="490" fill="#bfd0e4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22">/api/movies/:id</text>
+
+  <!-- Endpoint Row 4 (GET actors) -->
+  <rect x="208" y="542" width="90" height="40" rx="10" fill="#6ee7b7" fill-opacity="0.14"/>
+  <text x="253" y="569" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" font-weight="600">GET</text>
+  <text x="318" y="570" fill="#bfd0e4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22">/api/actors</text>
+
+  <!-- Endpoint Row 5 (GET genres) -->
+  <rect x="208" y="622" width="90" height="40" rx="10" fill="#6ee7b7" fill-opacity="0.14"/>
+  <text x="253" y="649" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" font-weight="600">GET</text>
+  <text x="318" y="650" fill="#bfd0e4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22">/api/genres</text>
+
+  <!-- Connecting arrow between request and response -->
+  <line x1="760" y1="314" x2="830" y2="314" stroke="#8be0ff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 818 303 L 834 314 L 818 325" stroke="#8be0ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Right Panel: JSON Response -->
+  <rect x="840" y="160" width="600" height="580" rx="22" fill="#2c374a" stroke="#bae6fd" stroke-opacity="0.18" stroke-width="2"/>
+
+  <!-- Right Panel Header -->
+  <text x="880" y="216" fill="#90a4be" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" letter-spacing="2">RESPONSE</text>
+  <rect x="1264" y="188" width="136" height="42" rx="21" fill="#6ee7b7" fill-opacity="0.15" stroke="#6ee7b7" stroke-opacity="0.35" stroke-width="1.5"/>
+  <text x="1332" y="216" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="19" font-weight="600">200 OK</text>
+  <line x1="880" y1="252" x2="1400" y2="252" stroke="#bae6fd" stroke-opacity="0.12" stroke-width="1.5"/>
+
+  <!-- Clean JSON Body -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="23">
+    <text x="884" y="314" fill="#90a4be">{</text>
+    <text x="920" y="366"><tspan fill="#8be0ff">"id"</tspan><tspan fill="#90a4be">: </tspan><tspan fill="#a5b4fc">1</tspan><tspan fill="#90a4be">,</tspan></text>
+    <text x="920" y="418"><tspan fill="#8be0ff">"title"</tspan><tspan fill="#90a4be">: </tspan><tspan fill="#6ee7b7">"Inception"</tspan><tspan fill="#90a4be">,</tspan></text>
+    <text x="920" y="470"><tspan fill="#8be0ff">"release_date"</tspan><tspan fill="#90a4be">: </tspan><tspan fill="#6ee7b7">"2010"</tspan><tspan fill="#90a4be">,</tspan></text>
+    <text x="920" y="522"><tspan fill="#8be0ff">"duration"</tspan><tspan fill="#90a4be">: </tspan><tspan fill="#a5b4fc">148</tspan><tspan fill="#90a4be">,</tspan></text>
+    <text x="920" y="574"><tspan fill="#8be0ff">"genre_ids"</tspan><tspan fill="#90a4be">: [</tspan><tspan fill="#a5b4fc">1, 2</tspan><tspan fill="#90a4be">],</tspan></text>
+    <text x="920" y="626"><tspan fill="#8be0ff">"actor_ids"</tspan><tspan fill="#90a4be">: [</tspan><tspan fill="#a5b4fc">10, 11</tspan><tspan fill="#90a4be">]</tspan></text>
+    <text x="884" y="678" fill="#90a4be">}</text>
+  </g>
+
+  <!-- Minimal bottom metadata bar (aligned with pathfinder.svg) -->
+  <line x1="160" y1="836" x2="1440" y2="836" stroke="#bae6fd" stroke-opacity="0.14" stroke-width="1.5"/>
+  <text x="160" y="888" fill="#8be0ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="24" letter-spacing="1.5">GO REST API · SQLITE</text>
+  <text x="1440" y="888" text-anchor="end" fill="#90a4be" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" letter-spacing="2">CRUD · PATCH · PAGINATION · API KEY</text>
+</svg>

@@ -3,7 +3,7 @@
   "role": "Hackathon · Team project",
   "description": "A team leasing app built during the Northfina × Hive Helsinki hackathon. I contributed to the quotes, contract pricing, and invoicing flow.",
   "summary": "A team leasing app built during the Northfina × Hive Helsinki hackathon. I contributed to the quotes, contract pricing, and invoicing flow.",
-  "weight": 5,
+  "weight": 6,
   "technologies": [
     "TypeScript",
     "Next.js",
@@ -11,7 +11,7 @@
     "SQLite"
   ],
   "source": "https://github.com/Yeababate/northfina-lease-loop",
-  "category": "05 / HACKATHON · TEAM PROJECT",
+  "category": "06 / HACKATHON · TEAM PROJECT",
   "tags": [
     "TypeScript",
     "Next.js",

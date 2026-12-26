@@ -1,16 +1,15 @@
 {{ $page := .page }}
-{{ $index := .index | default 0 }}
 {{ $variant := .variant | default "card" }}
-{{ $accentIdx := mod $index 6 }}
 
 {{ if eq $variant "compact" }}
 <li class="project-index__item">
-  <a class="project-row project-item--accent-{{ $accentIdx }}" href="{{ $page.RelPermalink }}">
+  <a class="project-row" href="{{ $page.RelPermalink }}">
     <div class="project-row__top">
       <div class="project-row__heading">
-        <span class="project-item__dot" aria-hidden="true"></span>
         <h3 class="project-row__title">{{ $page.Title }}</h3>
-        <span class="project-row__arrow" aria-hidden="true">&rarr;</span>
+        {{ with $page.Params.role }}
+          <span class="project-row__role">{{ . }}</span>
+        {{ end }}
       </div>
       {{ with $page.Params.technologies }}
         <span class="project-row__tech">{{ delimit . " · " }}</span>
@@ -23,7 +22,7 @@
 </li>
 {{ else }}
 <li class="project-grid__item">
-  <a class="project-card project-item--accent-{{ $accentIdx }}" href="{{ $page.RelPermalink }}">
+  <a class="project-card" href="{{ $page.RelPermalink }}">
     <div class="project-card__media">
       {{ with $page.Params.preview }}
         <img
@@ -31,6 +30,7 @@
           alt="{{ $page.Params.preview_alt }}"
           width="{{ $page.Params.preview_width }}"
           height="{{ $page.Params.preview_height }}"
+          loading="lazy"
         >
       {{ else }}
         <div class="project-card__placeholder" aria-hidden="true">
@@ -45,16 +45,15 @@
       {{ end }}
       <div class="project-card__head">
         <h3 class="project-card__title">{{ $page.Title }}</h3>
-        <span class="project-card__arrow" aria-hidden="true">&rarr;</span>
       </div>
       {{ with ($page.Params.summary | default $page.Description) }}
         <p class="project-card__desc">{{ . }}</p>
       {{ end }}
       {{ with $page.Params.technologies }}
-        <p class="project-item__tech project-card__tech">
-          <span class="project-item__dot" aria-hidden="true"></span>
-          <span>{{ delimit . " · " }}</span>
-        </p>
+        <div class="project-card__footer">
+          <span class="project-item__tech">{{ delimit . " · " }}</span>
+          <span class="project-card__arrow" aria-hidden="true">&#8599;</span>
+        </div>
       {{ end }}
     </div>
   </a>

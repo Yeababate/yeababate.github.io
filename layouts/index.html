@@ -5,6 +5,7 @@
     <p class="intro__lead">{{ . }}</p>
   {{ end }}
   <div class="intro__links">
+    <a class="intro__cta" href="{{ "posts/" | relURL }}">View projects</a>
     {{ with .Site.Params.social.github }}
       <a href="{{ . }}" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">&#8599;</span></a>
     {{ end }}
@@ -14,7 +15,6 @@
     {{ with .Site.Params.social.email }}
       <button type="button" class="copy-email" data-copy-email="{{ . }}" title="Copy {{ . }}">Email</button>
     {{ end }}
-    <a href="{{ "about/" | relURL }}">About <span aria-hidden="true">&rarr;</span></a>
   </div>
 </section>
 
